@@ -1,9 +1,10 @@
 module github.com/gentoomaniac/truenas-exporter
 
-go 1.25.0
+go 1.26
 
 require (
 	github.com/alecthomas/kong v1.15.0
+	github.com/coder/websocket v1.8.16
 	github.com/prometheus/client_golang v1.23.2
 	github.com/rs/zerolog v1.35.1
 	gopkg.in/yaml.v2 v2.4.0
