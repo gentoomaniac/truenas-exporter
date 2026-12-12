@@ -3,7 +3,7 @@ module github.com/gentoomaniac/truenas-exporter
 go 1.26
 
 require (
-	github.com/alecthomas/kong v1.15.0
+	github.com/alecthomas/kong v1.17.0
 	github.com/coder/websocket v1.8.16
 	github.com/prometheus/client_golang v1.23.2
 	github.com/prometheus/client_model v0.6.2
