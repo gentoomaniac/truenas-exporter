@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"os"
 	"regexp"
+	"time"
 
 	"gopkg.in/yaml.v2"
 )
@@ -75,8 +76,15 @@ func (e *EnvString) UnmarshalYAML(unmarshal func(interface{}) error) error {
 }
 
 type Device struct {
-	Type   Type              `yaml:"type"`
-	Labels map[string]string `yaml:"labels"`
+	Type Type `yaml:"type"`
+	// Host is a hostname or ip, optionally with a port.
+	Host               string    `yaml:"host"`
+	APIKey             EnvString `yaml:"api_key"`
+	InsecureSkipVerify bool      `yaml:"insecure_skip_verify"`
+	// Interval and Timeout fall back to the exporter's defaults when zero.
+	Interval time.Duration     `yaml:"interval"`
+	Timeout  time.Duration     `yaml:"timeout"`
+	Labels   map[string]string `yaml:"labels"`
 }
 
 type Config struct {

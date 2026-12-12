@@ -2,20 +2,30 @@ package config
 
 import (
 	"testing"
+	"time"
 )
 
 func TestConfigParsesDeviceType(t *testing.T) {
 	c, err := NewConfigFromContent([]byte(`
 devices:
 - type: "TRUENAS"
+  host: "10.1.1.5"
+  api_key: "${env:TRUENAS_TEST_KEY:-fallback-key}"
+  insecure_skip_verify: true
+  interval: 90s
   labels:
     site: home
 `))
 	if err != nil {
 		t.Fatalf("decoding failed: %s", err)
 	}
-	if len(c.Devices) != 1 || c.Devices[0].Type != TRUENAS || c.Devices[0].Labels["site"] != "home" {
-		t.Errorf("unexpected config: %+v", c)
+	if len(c.Devices) != 1 {
+		t.Fatalf("unexpected config: %+v", c)
+	}
+	d := c.Devices[0]
+	if d.Type != TRUENAS || d.Host != "10.1.1.5" || d.APIKey != "fallback-key" || !d.InsecureSkipVerify ||
+		d.Interval != 90*time.Second || d.Labels["site"] != "home" {
+		t.Errorf("unexpected device: %+v", d)
 	}
 }
 

@@ -1,0 +1,11 @@
+devices:
+- type: "TRUENAS"
+  host: "10.1.1.5"
+  # The API key comes from the environment; this file may be public.
+  api_key: "${env:TRUENAS_API_KEY}"
+  # TrueNAS ships a self-signed certificate by default.
+  insecure_skip_verify: true
+  interval: 60s
+  timeout: 30s
+  labels:
+    site: home
